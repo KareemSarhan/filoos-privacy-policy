@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filoos - Privacy Policy</title>
+    <style>
+        :root {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #5f6368;
+            --accent: #1a73e8;
+            --border: #e0e0e0;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --surface: #1e1e1e;
+                --text: #e8eaed;
+                --text-secondary: #9aa0a6;
+                --accent: #8ab4f8;
+                --border: #3c3c3c;
+            }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 0 16px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 48px 0;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+        }
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+        p, li {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        ul {
+            padding-left: 24px;
+            margin-bottom: 12px;
+        }
+        li { margin-bottom: 6px; }
+        .highlight {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+        .highlight strong { color: var(--accent); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.92rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            font-weight: 600;
+            background: var(--surface);
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+        .badge-on-device { background: #e6f4ea; color: #137333; }
+        .badge-server { background: #fce8e6; color: #c5221f; }
+        .badge-optional { background: #e8f0fe; color: #1a73e8; }
+        @media (prefers-color-scheme: dark) {
+            .badge-on-device { background: #1b3626; color: #81c995; }
+            .badge-server { background: #3c2222; color: #f28b82; }
+            .badge-optional { background: #1a3352; color: #8ab4f8; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">Filoos &mdash; Privacy-first expense tracking<br>Last Updated: May 2026</p>
+
+        <div class="highlight">
+            <strong>Core Principle:</strong> Your financial data belongs to you. Filoos processes transaction data primarily on your device. We do not sell, share, or monetize your personal information. No third-party analytics, no ads, no tracking.
+        </div>
+
+        <h2>1. Information We Collect</h2>
+
+        <h3>1.1 Data Processed On-Device <span class="badge badge-on-device">On-Device</span></h3>
+        <p>The following data is read from your SMS inbox and processed entirely on your device:</p>
+        <ul>
+            <li><strong>Bank SMS messages</strong> &mdash; Read from senders you explicitly select during setup. The app does not read personal messages.</li>
+            <li><strong>Transaction details</strong> &mdash; Amount, merchant name, date, category, account number, and balance are extracted locally using on-device regex parsers.</li>
+            <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, audio is processed on-device and not recorded or transmitted.</li>
+        </ul>
+
+        <h3>1.2 Data Sent to Our Servers <span class="badge badge-server">Server</span></h3>
+        <p>Limited data is transmitted to our backend server only in the following cases:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Purpose</th>
+                    <th>Data Sent</th>
+                    <th>When</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Template sync</td>
+                    <td>Bank sender names, regex patterns</td>
+                    <td>Periodic sync to keep parsers up to date</td>
+                </tr>
+                <tr>
+                    <td>Report misparsed SMS</td>
+                    <td>Full SMS body, sender, device ID (RSA-encrypted), parsed amount/type</td>
+                    <td>Only when you explicitly report a parsing issue</td>
+                </tr>
+                <tr>
+                    <td>Create new templates</td>
+                    <td>SMS body content for template generation</td>
+                    <td>Only when you choose to create a parsing template</td>
+                </tr>
+                <tr>
+                    <td>Subscription verification</td>
+                    <td>Device ID (plain), Google Play purchase token</td>
+                    <td>When checking or verifying your subscription status</td>
+                </tr>
+                <tr>
+                    <td>Normalize data</td>
+                    <td>Merchant names, currency variant strings</td>
+                    <td>During sync to standardize entries</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>You are always in control.</strong> Report and template submission are user-initiated actions. No SMS data is sent to our servers without your explicit action.</p>
+
+        <h3>1.3 Data We Never Collect</h3>
+        <ul>
+            <li>Personal messages (non-bank SMS are never read or processed)</li>
+            <li>Contacts, photos, or location data</li>
+            <li>Advertising identifiers (explicitly removed in app manifest)</li>
+            <li>Analytics or telemetry data</li>
+        </ul>
+
+        <h2>2. How We Use Your Information</h2>
+        <ul>
+            <li><strong>Transaction parsing</strong> &mdash; Extract financial transaction data from bank SMS you select</li>
+            <li><strong>Template improvement</strong> &mdash; When you report a misparsed SMS, the data helps improve parsing accuracy for all users</li>
+            <li><strong>Subscription management</strong> &mdash; Verify and manage your premium subscription via Google Play</li>
+            <li><strong>Currency conversion</strong> &mdash; Fetch exchange rates from a public API (no personal data sent)</li>
+        </ul>
+
+        <h2>3. Data Storage &amp; Security</h2>
+
+        <h3>3.1 On-Device Storage</h3>
+        <ul>
+            <li>All transaction data is stored in a local encrypted SQLite database (AES-256 GCM)</li>
+            <li>Sensitive preferences (account IDs, SMS hashes) are stored in EncryptedSharedPreferences</li>
+            <li>Device ID is encrypted with RSA-OAEP before being sent to the server for reports</li>
+            <li>Data is protected by Android's app sandboxing &mdash; other apps cannot access it</li>
+            <li>Android backup is disabled for this app &mdash; your data will not be backed up to Google Drive</li>
+        </ul>
+
+        <h3>3.2 Server-Side</h3>
+        <ul>
+            <li>All API communication uses HTTPS with certificate pinning</li>
+            <li>Device IDs for reports are RSA-encrypted before transmission</li>
+            <li>No full transaction history is ever stored on our servers</li>
+        </ul>
+
+        <h2>4. Data Retention &amp; Deletion</h2>
+        <ul>
+            <li><strong>Local data</strong>: You can delete individual transactions at any time within the app. Uninstalling the app removes all local data permanently.</li>
+            <li><strong>Server data</strong>: Report and template data submitted to the server is retained only as needed for improving parser accuracy. Contact us to request deletion of your submitted data.</li>
+            <li><strong>Export</strong>: You can export your data (CSV/PDF) at any time before deletion.</li>
+        </ul>
+
+        <h2>5. Permissions</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Permission</th>
+                    <th>Purpose</th>
+                    <th>Scope</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Read SMS</td>
+                    <td>Read bank transaction SMS from senders you select</td>
+                    <td>Read-only; only processes SMS from your chosen bank senders</td>
+                </tr>
+                <tr>
+                    <td>Receive SMS</td>
+                    <td>Real-time detection of new bank SMS</td>
+                    <td>Only processes SMS from selected senders; non-bank SMS are ignored</td>
+                </tr>
+                <tr>
+                    <td>Notifications</td>
+                    <td>Show transaction alerts when a bank SMS is parsed</td>
+                    <td>Optional on Android 13+</td>
+                </tr>
+                <tr>
+                    <td>Microphone</td>
+                    <td>Voice input for transaction entry</td>
+                    <td>Optional; audio processed on-device only</td>
+                </tr>
+                <tr>
+                    <td>Internet</td>
+                    <td>Template sync, exchange rates, subscription verification</td>
+                    <td>Core features work offline after initial setup</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>6. Third-Party Services</h2>
+
+        <h3>6.1 Services We Use</h3>
+        <ul>
+            <li><strong>Google Play Billing</strong> &mdash; For subscription management and verification. Subject to <a href="https://payments.google.com/payments/apis-secure/get_legal_document?hl=en&ldo=0&ldt=privacynotice">Google's Privacy Notice</a>.</li>
+            <li><strong>Google Play Services</strong> &mdash; For app updates (Play Store variant only).</li>
+            <li><strong>Open Exchange Rates API</strong> &mdash; Currency conversion rates. Only your selected currency code is sent; no personal data.</li>
+        </ul>
+
+        <h3>6.2 Services We Do NOT Use</h3>
+        <ul>
+            <li>No analytics services (Google Analytics, Firebase, Mixpanel, etc.)</li>
+            <li>No crash reporting services (Crashlytics, Sentry, etc.)</li>
+            <li>No advertising networks or ad SDKs</li>
+            <li>No social media SDKs</li>
+            <li>No advertising ID collection (explicitly disabled)</li>
+        </ul>
+
+        <h2>7. Children's Privacy</h2>
+        <p>Filoos is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child under 13 has provided us with personal information, please contact us so we can take appropriate action.</p>
+
+        <h2>8. Open Source Transparency</h2>
+        <p>Filoos is open source. You can review the complete source code to verify our privacy practices:</p>
+        <ul>
+            <li><a href="https://github.com/sarim2000/Filoos-tracker">GitHub Repository</a></li>
+        </ul>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this privacy policy from time to time. When we do:</p>
+        <ul>
+            <li>The "Last Updated" date at the top of this page will change</li>
+            <li>Significant changes will be communicated through app release notes</li>
+            <li>The updated policy will be available on this page</li>
+        </ul>
+
+        <h2>10. Contact Us</h2>
+        <p>If you have questions or concerns about this privacy policy or your data:</p>
+        <ul>
+            <li>Email: <a href="mailto:KareemSarhan@gmail.com">KareemSarhan@gmail.com</a></li>
+            <li>GitHub Issues: <a href="https://github.com/sarim2000/Filoos-tracker/issues">Open an issue</a></li>
+        </ul>
+
+        <div class="highlight" style="margin-top: 40px;">
+            <strong>Summary:</strong> Your financial data stays on your phone. We only send data to our servers when you explicitly choose to (reporting a parsing issue or creating a template). We never sell your data, never track you, and never show you ads.
+        </div>
+
+        <p style="text-align: center; margin-top: 32px; color: var(--text-secondary); font-size: 0.85rem;">
+            &copy; 2026 2077 &mdash; Filoos
+        </p>
+    </div>
+</body>
+</html>
