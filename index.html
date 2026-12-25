@@ -156,7 +156,7 @@
                 <tr>
                     <td>Create new templates</td>
                     <td>Sample messages from the bank senders you selected, with every digit replaced (so amounts, card and account numbers are hidden), the sender ID, and your country code. Words in the message are included, such as merchant names, or your name if the bank writes it.</td>
-                    <td>Automatically, when a message from a selected sender is not recognized</td>
+                    <td>Only when a message from a selected sender is in a format Filoos has not learned yet. Similar messages are grouped and only one example per group is sent. Once a format is learned, it works for all users and messages in that format are read on the phone.</td>
                 </tr>
                 <tr>
                     <td>Push notifications</td>
@@ -192,6 +192,8 @@
         </table>
 
         <p><strong>You are always in control.</strong> Only messages from the bank senders you select are ever used. The full, unmasked text of a message is sent only when you report it yourself. Masked samples, merchant names and currency names are sent automatically, as described above, so that Filoos can understand your bank's messages.</p>
+
+        <p><strong>Filoos learns formats, not people.</strong> We do not send your inbox to an AI, and your messages are not analyzed one by one. When a bank uses a message format Filoos has never seen, one masked example is used to write a reading rule for that format. That rule is then shared with everyone who uses the same bank, so the format does not have to be learned again for each user. If the first attempt does not work, or the bank's wording varies, more than one example may be needed.</p>
 
         <h3>1.3 Data We Never Collect</h3>
         <ul>
@@ -235,6 +237,17 @@
             <li><strong>Server data</strong>: Report and template data submitted to the server is retained only as needed for improving parser accuracy. Contact us to request deletion of your submitted data.</li>
             <li><strong>Support messages and ideas</strong>: Kept so we can answer you and follow up. Contact us to have them deleted.</li>
             <li><strong>Export</strong>: You can export your data (CSV/PDF) at any time before deletion.</li>
+        </ul>
+
+        <h3 id="delete-data">How to ask us to delete your Filoos data</h3>
+        <ol>
+            <li>Email <a href="mailto:KareemSarhan@gmail.com">KareemSarhan@gmail.com</a> with the subject &ldquo;Delete my Filoos data&rdquo;.</li>
+            <li>Filoos has no accounts, so tell us how to find your data: the email address you used for support or feedback, and the bank and approximate date of any message you reported. For a subscription, include your Google Play order number. Please do not send card or account numbers.</li>
+        </ol>
+        <ul>
+            <li><strong>What we delete</strong>: support chats, bug reports, ideas, comments and attachments, messages you reported, and your email address.</li>
+            <li><strong>What we may keep</strong>: subscription records while a subscription is active. Google keeps its own purchase records.</li>
+            <li><strong>What we cannot trace to you</strong>: masked samples and merchant names are stored without your name, email or device ID beside them, so we usually cannot tell whose they were. If you think a sample contains your name, tell us the bank and the name and we will look for it.</li>
         </ul>
 
         <h2>5. Permissions</h2>
@@ -283,7 +296,7 @@
             <li><strong>Google Play Billing</strong> &mdash; For subscription management and verification. Subject to <a href="https://payments.google.com/payments/apis-secure/get_legal_document?hl=en&ldo=0&ldt=privacynotice">Google's Privacy Notice</a>.</li>
             <li><strong>Google Play Services</strong> &mdash; For app updates (Play Store variant only).</li>
             <li><strong>ExchangeRate-API</strong> &mdash; Currency conversion rates. Only a base currency code (USD) is sent; no personal data.</li>
-            <li><strong>DeepSeek</strong> &mdash; AI provider our server uses to learn new bank message formats and recognize merchants. It receives the masked samples and merchant names described in section 1.2. We do not send it your email address or device ID.</li>
+            <li><strong>DeepSeek</strong> &mdash; AI provider our server uses to learn new bank message formats and recognize merchants. It receives the masked samples, bank sender IDs, merchant names and currency names described in section 1.2, only for formats and names Filoos does not know yet. We do not attach your email address, device ID or anything else that says whose message it was. Only digits are masked, so a name written inside a message can still be included.</li>
             <li><strong>Firebase Cloud Messaging (Google)</strong> &mdash; Delivers updates to your phone. It knows which bank senders your phone gets parser updates for.</li>
             <li><strong>Discord</strong> &mdash; Our team reads and answers support chats and bug reports there, so their text is copied to our private Discord server.</li>
             <li><strong>Brevo</strong> &mdash; Sends support and feedback emails, if you gave us your address.</li>
