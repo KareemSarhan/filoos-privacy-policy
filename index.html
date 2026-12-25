@@ -115,20 +115,20 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="subtitle">Filoos &mdash; Privacy-first expense tracking<br>Last Updated: May 2026</p>
+        <p class="subtitle">Filoos &mdash; Privacy-first expense tracking<br>Last Updated: December 2026</p>
 
         <div class="highlight">
-            <strong>Core Principle:</strong> Your financial data belongs to you. Filoos processes transaction data primarily on your device. We do not sell, share, or monetize your personal information. No third-party analytics, no ads, no tracking.
+            <strong>Core Principle:</strong> Your financial data belongs to you. Filoos processes transaction data primarily on your device. We do not sell or monetize your personal information, and we only share data with the service providers listed in section 6. No third-party analytics and no ads.
         </div>
 
         <h2>1. Information We Collect</h2>
 
         <h3>1.1 Data Processed On-Device <span class="badge badge-on-device">On-Device</span></h3>
-        <p>The following data is read from your SMS inbox and processed entirely on your device:</p>
+        <p>The following data is processed on your device. Section 1.2 lists what leaves it:</p>
         <ul>
             <li><strong>Bank SMS messages</strong> &mdash; Read from senders you explicitly select during setup. The app does not read personal messages.</li>
             <li><strong>Transaction details</strong> &mdash; Amount, merchant name, date, category, account number, and balance are extracted locally using on-device regex parsers.</li>
-            <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, audio is processed on-device and not recorded or transmitted.</li>
+            <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, your phone's speech recognition service turns it into text. Depending on your phone, that service (usually Google's) may process the audio on its own servers. Filoos does not record or store the audio.</li>
         </ul>
 
         <h3>1.2 Data Sent to Our Servers <span class="badge badge-server">Server</span></h3>
@@ -145,40 +145,61 @@
             <tbody>
                 <tr>
                     <td>Template sync</td>
-                    <td>Bank sender names, regex patterns</td>
-                    <td>Periodic sync to keep parsers up to date</td>
+                    <td>Enabled bank sender IDs (to filter sync results)</td>
+                    <td>Periodic download to keep parsers up to date</td>
                 </tr>
                 <tr>
                     <td>Report misparsed SMS</td>
-                    <td>Full SMS body, sender, device ID (RSA-encrypted), parsed amount/type</td>
+                    <td>Full SMS body, sender, report type, reason, device ID (RSA-encrypted), parsed amount/type, optional user comment</td>
                     <td>Only when you explicitly report a parsing issue</td>
                 </tr>
                 <tr>
                     <td>Create new templates</td>
-                    <td>SMS body content for template generation</td>
-                    <td>Only when you choose to create a parsing template</td>
+                    <td>Sample messages from the bank senders you selected, with every digit replaced (so amounts, card and account numbers are hidden), the sender ID, and your country code. Words in the message are included, such as merchant names, or your name if the bank writes it.</td>
+                    <td>Automatically, when a message from a selected sender is not recognized</td>
+                </tr>
+                <tr>
+                    <td>Push notifications</td>
+                    <td>App-generated random device ID, Firebase Cloud Messaging token, app version</td>
+                    <td>Automatically, so parsers can be updated when a new one is ready</td>
+                </tr>
+                <tr>
+                    <td>Support, bug reports and ideas</td>
+                    <td>What you write, any files or screenshots you attach, your email address if you give it, app version, Android version, phone model and language. Ideas and comments on the ideas board are public; support chats and bug reports are private.</td>
+                    <td>Only when you use Contact support, Report a bug or Request a feature</td>
+                </tr>
+                <tr>
+                    <td>Feedback page visits</td>
+                    <td>Country, device type, browser and a random visitor ID</td>
+                    <td>When you open one of the feedback pages</td>
                 </tr>
                 <tr>
                     <td>Subscription verification</td>
-                    <td>Device ID (plain), Google Play purchase token</td>
+                    <td>App-generated random ID (UUID, hashed server-side), Google Play purchase token, product ID</td>
                     <td>When checking or verifying your subscription status</td>
                 </tr>
                 <tr>
-                    <td>Normalize data</td>
-                    <td>Merchant names, currency variant strings</td>
-                    <td>During sync to standardize entries</td>
+                    <td>Merchant normalization</td>
+                    <td>Bank sender ID, merchant names, optional template ID</td>
+                    <td>Automatically after SMS parsing</td>
+                </tr>
+                <tr>
+                    <td>Currency normalization</td>
+                    <td>Bank sender ID, currency variant strings</td>
+                    <td>Automatically after SMS parsing</td>
                 </tr>
             </tbody>
         </table>
 
-        <p><strong>You are always in control.</strong> Report and template submission are user-initiated actions. No SMS data is sent to our servers without your explicit action.</p>
+        <p><strong>You are always in control.</strong> Only messages from the bank senders you select are ever used. The full, unmasked text of a message is sent only when you report it yourself. Masked samples, merchant names and currency names are sent automatically, as described above, so that Filoos can understand your bank's messages.</p>
 
         <h3>1.3 Data We Never Collect</h3>
         <ul>
             <li>Personal messages (non-bank SMS are never read or processed)</li>
-            <li>Contacts, photos, or location data</li>
+            <li>Contacts or precise location</li>
+            <li>Photos or files, other than those you choose to attach to a support message</li>
             <li>Advertising identifiers (explicitly removed in app manifest)</li>
-            <li>Analytics or telemetry data</li>
+            <li>Analytics about how you use the app, other than visits to the feedback pages described above</li>
         </ul>
 
         <h2>2. How We Use Your Information</h2>
@@ -204,6 +225,7 @@
         <ul>
             <li>All API communication uses HTTPS with certificate pinning</li>
             <li>Device IDs for reports are RSA-encrypted before transmission</li>
+            <li>For subscription requests, a random app-generated UUID is sent over HTTPS and SHA-256 hashed before server-side storage</li>
             <li>No full transaction history is ever stored on our servers</li>
         </ul>
 
@@ -211,6 +233,7 @@
         <ul>
             <li><strong>Local data</strong>: You can delete individual transactions at any time within the app. Uninstalling the app removes all local data permanently.</li>
             <li><strong>Server data</strong>: Report and template data submitted to the server is retained only as needed for improving parser accuracy. Contact us to request deletion of your submitted data.</li>
+            <li><strong>Support messages and ideas</strong>: Kept so we can answer you and follow up. Contact us to have them deleted.</li>
             <li><strong>Export</strong>: You can export your data (CSV/PDF) at any time before deletion.</li>
         </ul>
 
@@ -243,11 +266,11 @@
                 <tr>
                     <td>Microphone</td>
                     <td>Voice input for transaction entry</td>
-                    <td>Optional; audio processed on-device only</td>
+                    <td>Optional; uses your phone's speech recognition service</td>
                 </tr>
                 <tr>
                     <td>Internet</td>
-                    <td>Template sync, exchange rates, subscription verification</td>
+                    <td>Template creation and sync, exchange rates, subscription verification, notifications, support and feedback</td>
                     <td>Core features work offline after initial setup</td>
                 </tr>
             </tbody>
@@ -259,23 +282,21 @@
         <ul>
             <li><strong>Google Play Billing</strong> &mdash; For subscription management and verification. Subject to <a href="https://payments.google.com/payments/apis-secure/get_legal_document?hl=en&ldo=0&ldt=privacynotice">Google's Privacy Notice</a>.</li>
             <li><strong>Google Play Services</strong> &mdash; For app updates (Play Store variant only).</li>
-            <li><strong>Open Exchange Rates API</strong> &mdash; Currency conversion rates. Only your selected currency code is sent; no personal data.</li>
+            <li><strong>ExchangeRate-API</strong> &mdash; Currency conversion rates. Only a base currency code (USD) is sent; no personal data.</li>
+            <li><strong>DeepSeek</strong> &mdash; AI provider our server uses to learn new bank message formats and recognize merchants. It receives the masked samples and merchant names described in section 1.2. We do not send it your email address or device ID.</li>
+            <li><strong>Firebase Cloud Messaging (Google)</strong> &mdash; Delivers updates to your phone. It knows which bank senders your phone gets parser updates for.</li>
+            <li><strong>Discord</strong> &mdash; Our team reads and answers support chats and bug reports there, so their text is copied to our private Discord server.</li>
+            <li><strong>Brevo</strong> &mdash; Sends support and feedback emails, if you gave us your address.</li>
         </ul>
 
         <h3>6.2 Services We Do NOT Use</h3>
         <ul>
-            <li>No analytics services (Google Analytics, Firebase, Mixpanel, etc.)</li>
+            <li>No analytics services (Google Analytics, Firebase Analytics, Mixpanel, etc.)</li>
             <li>No crash reporting services (Crashlytics, Sentry, etc.)</li>
             <li>No advertising networks or ad SDKs</li>
             <li>No social media SDKs</li>
             <li>No advertising ID collection (explicitly disabled)</li>
         </ul>
-
-        <h2>7. Children's Privacy</h2>
-        <p>Filoos is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child under 13 has provided us with personal information, please contact us so we can take appropriate action.</p>
-
-        <h2>8. Changes to This Policy</h2>
-        <p>Filoos is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child under 13 has provided us with personal information, please contact us so we can take appropriate action.</p>
 
         <h2>7. Children's Privacy</h2>
         <p>Filoos is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child under 13 has provided us with personal information, please contact us so we can take appropriate action.</p>
