@@ -129,6 +129,7 @@
             <li><strong>Bank SMS messages</strong> &mdash; Read from senders you explicitly select during setup. The app does not read personal messages.</li>
             <li><strong>Transaction details</strong> &mdash; Amount, merchant name, date, category, account number, and balance are extracted locally using on-device regex parsers.</li>
             <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, your phone's speech recognition service turns it into text. Depending on your phone, that service (usually Google's) may process the audio on its own servers. Filoos does not record or store the audio of voice entry. Voice messages in the support chat are different: see "Support, bug reports and ideas".</li>
+            <li><strong>Supporter subscription (optional, Android)</strong> &mdash; You can support Filoos with a monthly subscription through Google Play. Google Play handles the payment, and we never see your card or bank details. Google Play tells the app whether your subscription is active, when it began and whether it renews. The app keeps this on your phone, with your months of support and the colours you chose, to show your badge, medals and colours. Android's backup is off for Filoos, so it is not in your backup. The app does not send any of this to us. As the seller, we can see orders in Google Play's console, such as the order number, date, amount and country. Google keeps records of purchases under its own policy.</li>
         </ul>
 
         <h3>1.2 Data Sent to Our Servers <span class="badge badge-server">Server</span></h3>
@@ -174,7 +175,7 @@
                     <td>When you open the feedback website in a browser</td>
                 </tr>
                 <tr>
-                    <td>Subscription verification</td>
+                    <td>Subscription verification (versions before 1.7.0 only)</td>
                     <td>App-generated random ID (UUID, hashed server-side), Google Play purchase token, product ID</td>
                     <td>When checking or verifying your subscription status</td>
                 </tr>
@@ -208,7 +209,7 @@
         <ul>
             <li><strong>Transaction parsing</strong> &mdash; Extract financial transaction data from bank SMS you select</li>
             <li><strong>Template improvement</strong> &mdash; When you report a misparsed SMS, the data helps improve parsing accuracy for all users</li>
-            <li><strong>Subscription management</strong> &mdash; Verify and manage your premium subscription via Google Play</li>
+            <li><strong>Subscription management</strong> &mdash; Show whether your optional supporter subscription is active, using Google Play only. Versions before 1.7.0 also checked a subscription with our server</li>
             <li><strong>Currency conversion</strong> &mdash; Fetch exchange rates from a public API (no personal data sent)</li>
         </ul>
 
@@ -227,7 +228,7 @@
         <ul>
             <li>All API communication uses HTTPS with certificate pinning</li>
             <li>Device IDs for reports are RSA-encrypted before transmission</li>
-            <li>For subscription requests, a random app-generated UUID is sent over HTTPS and SHA-256 hashed before server-side storage</li>
+            <li>For subscription requests from versions before 1.7.0, a random app-generated UUID is sent over HTTPS and SHA-256 hashed before server-side storage</li>
             <li>No full transaction history is ever stored on our servers</li>
         </ul>
 
@@ -293,7 +294,7 @@
 
         <h3>6.1 Services We Use</h3>
         <ul>
-            <li><strong>Google Play Billing</strong> &mdash; For subscription management and verification. Subject to <a href="https://payments.google.com/payments/apis-secure/get_legal_document?hl=en&ldo=0&ldt=privacynotice">Google's Privacy Notice</a>.</li>
+            <li><strong>Google Play Billing</strong> &mdash; To offer the supporter subscription and check whether yours is active. Subject to <a href="https://payments.google.com/payments/apis-secure/get_legal_document?hl=en&ldo=0&ldt=privacynotice">Google's Privacy Notice</a>.</li>
             <li><strong>Google Play Services</strong> &mdash; For app updates (Play Store variant only).</li>
             <li><strong>ExchangeRate-API</strong> &mdash; Currency conversion rates. Only a base currency code (USD) is sent; no personal data.</li>
             <li><strong>AI provider</strong> &mdash; An outside company our server uses to learn new bank message formats and recognize merchants. It may process this data outside your country. It receives the masked samples, bank sender IDs, merchant names and currency names described in section 1.2, only for formats and names Filoos does not know yet. We do not attach your email address, device ID or anything else that says whose message it was. Only digits are masked, so a name written inside a message can still be included.</li>
