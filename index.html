@@ -115,7 +115,7 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="subtitle">Filoos &mdash; Privacy-first expense tracking<br>Last Updated: December 2026</p>
+        <p class="subtitle">Filoos &mdash; Privacy-first expense tracking<br>Last Updated: 30 December 2026</p>
 
         <div class="highlight">
             <strong>Core Principle:</strong> Your financial data belongs to you. Filoos processes transaction data primarily on your device. We do not sell or monetize your personal information, and we only share data with the service providers listed in section 6. No third-party analytics and no ads.
@@ -128,7 +128,7 @@
         <ul>
             <li><strong>Bank SMS messages</strong> &mdash; Read from senders you explicitly select during setup. The app does not read personal messages.</li>
             <li><strong>Transaction details</strong> &mdash; Amount, merchant name, date, category, account number, and balance are extracted locally using on-device regex parsers.</li>
-            <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, your phone's speech recognition service turns it into text. Depending on your phone, that service (usually Google's) may process the audio on its own servers. Filoos does not record or store the audio.</li>
+            <li><strong>Voice input</strong> &mdash; If you use the voice entry feature, your phone's speech recognition service turns it into text. Depending on your phone, that service (usually Google's) may process the audio on its own servers. Filoos does not record or store the audio of voice entry. Voice messages in the support chat are different: see "Support, bug reports and ideas".</li>
         </ul>
 
         <h3>1.2 Data Sent to Our Servers <span class="badge badge-server">Server</span></h3>
@@ -165,7 +165,7 @@
                 </tr>
                 <tr>
                     <td>Support, bug reports and ideas</td>
-                    <td>What you write, any files or screenshots you attach, your email address if you give it, app version, Android version, phone model and language. When you send us something, our feedback board also keeps your IP address, country, and device and browser details. Ideas and comments on the ideas board are public; support chats and bug reports are private.</td>
+                    <td>What you write, any voice messages you record, any files or screenshots you attach, your email address if you give it, app version, Android version, phone model, and the languages of the app, your phone and your keyboard. When you send us something, our feedback board also keeps your IP address, country, and device and browser details. Ideas and comments on the ideas board are public; support chats and bug reports are private.</td>
                     <td>Only when you use Contact support, Report a bug or Request a feature</td>
                 </tr>
                 <tr>
@@ -199,7 +199,7 @@
         <ul>
             <li>Personal messages (non-bank SMS are never read or processed)</li>
             <li>Contacts or precise location</li>
-            <li>Photos or files, other than those you choose to attach to a support message</li>
+            <li>Photos, files or voice recordings, other than those you choose to send in a support message</li>
             <li>Advertising identifiers (explicitly removed in app manifest)</li>
             <li>Analytics about how you use the app, other than visits to the feedback website described above</li>
         </ul>
@@ -235,7 +235,7 @@
         <ul>
             <li><strong>Local data</strong>: You can delete individual transactions at any time within the app. Uninstalling the app removes all local data permanently.</li>
             <li><strong>Server data</strong>: Report and template data submitted to the server is retained only as needed for improving parser accuracy. Contact us to request deletion of your submitted data.</li>
-            <li><strong>Support messages and ideas</strong>: Kept so we can answer you and follow up. Contact us to have them deleted.</li>
+            <li><strong>Support messages and ideas</strong>: Kept, with any voice messages, so we can answer you and follow up. Contact us to have them deleted.</li>
             <li><strong>Export</strong>: You can export your data (CSV/PDF) at any time before deletion.</li>
         </ul>
 
@@ -245,7 +245,7 @@
             <li>Filoos has no accounts, so tell us how to find your data: the email address you used for support or feedback, and the bank and approximate date of any message you reported. For a subscription, include your Google Play order number. Please do not send card or account numbers.</li>
         </ol>
         <ul>
-            <li><strong>What we delete</strong>: support chats, bug reports, ideas, comments and attachments, messages you reported, and your email address.</li>
+            <li><strong>What we delete</strong>: support chats, voice messages, bug reports, ideas, comments and attachments, messages you reported, and your email address.</li>
             <li><strong>What we may keep</strong>: subscription records while a subscription is active. Google keeps its own purchase records.</li>
             <li><strong>What we cannot trace to you</strong>: masked samples and merchant names are stored without your name, email or device ID beside them, so we usually cannot tell whose they were. If you think a sample contains your name, tell us the bank and the name and we will look for it.</li>
         </ul>
@@ -278,8 +278,8 @@
                 </tr>
                 <tr>
                     <td>Microphone</td>
-                    <td>Voice input for transaction entry</td>
-                    <td>Optional; uses your phone's speech recognition service</td>
+                    <td>Voice input for transaction entry, and voice messages in the support chat</td>
+                    <td>Optional. Voice entry uses your phone's speech recognition service. A voice message is recorded only when you use the microphone button, and sent only when you send it.</td>
                 </tr>
                 <tr>
                     <td>Internet</td>
@@ -298,7 +298,7 @@
             <li><strong>ExchangeRate-API</strong> &mdash; Currency conversion rates. Only a base currency code (USD) is sent; no personal data.</li>
             <li><strong>AI provider</strong> &mdash; An outside company our server uses to learn new bank message formats and recognize merchants. It may process this data outside your country. It receives the masked samples, bank sender IDs, merchant names and currency names described in section 1.2, only for formats and names Filoos does not know yet. We do not attach your email address, device ID or anything else that says whose message it was. Only digits are masked, so a name written inside a message can still be included.</li>
             <li><strong>Firebase Cloud Messaging (Google)</strong> &mdash; Delivers updates to your phone. It knows which bank senders your phone gets parser updates for.</li>
-            <li><strong>Discord</strong> &mdash; Our team reads and answers support chats and bug reports there, so their text is copied to our private Discord server.</li>
+            <li><strong>Discord</strong> &mdash; Our team reads and answers support chats and bug reports there, so their text and voice messages are copied to our private Discord server.</li>
             <li><strong>Brevo</strong> &mdash; Sends support and feedback emails, if you gave us your address.</li>
         </ul>
 
